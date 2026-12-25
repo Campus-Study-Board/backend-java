@@ -1,7 +1,7 @@
 package board.Controller;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 
 
 @RestController
@@ -44,6 +44,8 @@ public class QuestionController {
     // CH2 - 여기서부터 작성한다.
     // 1. Draft DTO 선언
     public static class Draft {
+        @NotBlank // 순수 공백이거나 null 제외 
+        @Size(max = 80)  // 제목 글자수 제한
         private String title;
 
         // 기본 생성자
@@ -67,7 +69,7 @@ public class QuestionController {
 
     // 2. 요청 처리 메서드 작성
     @PostMapping("/preview")
-    public Draft preview(@RequestBody Draft input) {
+    public Draft preview(@Valid @RequestBody Draft input) {
         return new Draft(input.getTitle().strip());  // strip() 사용해 제목의 앞뒤 공백 제거
     }
 
