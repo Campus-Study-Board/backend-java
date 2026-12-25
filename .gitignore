@@ -35,3 +35,31 @@ out/
 
 ### VS Code ###
 .vscode/
+
+
+### Environment Variables ###
+.env
+.env.*
+!.env.example
+
+### Spring Boot Local Configuration ###
+application-local.properties
+application-local.yml
+application-local.yaml
+application-secret.properties
+application-secret.yml
+application-secret.yaml
+
+### Logs ###
+logs/
+*.log
+
+### Security ###
+*.pem
+*.key
+*.p12
+*.jks
+
+### OS ###
+.DS_Store
+Thumbs.db
